@@ -1,7 +1,7 @@
 ---
 - name: Determine user running the role
   ansible.builtin.set_fact:
-    _users_remote_user: "{{ ansible_env.get('SUDO_USER') | default(ansible_env.USER) }}"
+    _users_remote_user: "{{ ansible_facts['env']['SUDO_USER'] | default(ansible_facts['env']['USER']) }}"
 
 - name: Validate that the user running the role would not lose sudo privileges
   vars:
