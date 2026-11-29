@@ -35,6 +35,16 @@
     - item.state | default('present') != 'absent'
   with_items: "{{ users_users }}"
 
+- name: Warn about deprecated ssh_pubkeys usage
+  ansible.builtin.debug:
+    msg: >-
+      [DEPRECATION WARNING]: The 'ssh_pubkeys' key in users_users is deprecated
+      and will be removed in a future release. Use 'authorized_keys' instead.
+      Affected users: {{ _users_ssh_pubkeys_users | join(', ') }}.
+  vars:
+    _users_ssh_pubkeys_users: "{{ users_users | selectattr('ssh_pubkeys', 'defined') | map(attribute='username') | list }}"
+  when: _users_ssh_pubkeys_users | length > 0
+
 - name: Manage /etc/sudoers.d/02-ansible-users file
   ansible.builtin.template:
     src: sudo-users.j2

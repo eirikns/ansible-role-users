@@ -36,6 +36,7 @@ users_users:
       - key: ssh-ed25519 oldkey johndoe@example.com
         state: absent     # Optional. Defaults to present.
     # ssh_pubkeys is deprecated and will be removed in a future release. Use authorized_keys instead.
+    # The role prints a deprecation warning when ssh_pubkeys is declared.
   - username: removeduser
     state: absent
 ```
